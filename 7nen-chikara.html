@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>力による現象　５時間の流れ</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2f38;--sub:#596170;--mint:#256b57;--mintbg:#e6f6f0;--pink:#b8466f;--pinkbg:#fdeef3;--cream:#fbf5e6;--line:#d9dde3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fffdf8;color:var(--ink);font-family:"UD デジタル 教科書体 NK-R","UD Digi Kyokasho NK-R","Zen Maru Gothic",sans-serif;font-size:17px;line-height:1.8}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3,summary,.btns button,nav a{font-family:"Zen Maru Gothic",sans-serif}
+h1{font-size:24px;font-weight:700;margin:0 0 4px}
+.lead{color:var(--sub);font-size:15px;margin:0 0 14px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+nav a{text-decoration:none;color:var(--ink);border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;font-size:15px;font-weight:700}
+nav a span{display:block;font-size:12px;font-weight:500;color:var(--sub)}
+.btns{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.btns button{border:2px solid var(--mint);background:#fff;color:var(--mint);border-radius:999px;padding:6px 16px;font-size:15px;font-weight:700;cursor:pointer}
+section{margin:0 0 30px;scroll-margin-top:12px}
+h2{font-size:21px;font-weight:700;margin:0 0 4px;padding:6px 14px;border-radius:12px;background:var(--mintbg);border-left:8px solid var(--mint)}
+.aim{color:var(--sub);font-size:15px;margin:4px 0 12px}
+.hyp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.hyp div{border:2px solid;border-radius:12px;padding:8px 14px;font-size:16px}
+.hyp .h1{border-color:var(--pink);background:var(--pinkbg)}
+.hyp .h2{border-color:var(--mint);background:var(--mintbg)}
+.hyp b{font-family:"Zen Maru Gothic",sans-serif}
+details{border:2px solid var(--line);border-radius:14px;background:#fff;margin:0 0 10px}
+summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px}
+summary::-webkit-details-marker{display:none}
+.no{flex:none;width:32px;height:32px;border-radius:50%;background:var(--mint);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.arrow{margin-left:auto;flex:none;color:var(--sub);font-size:14px;font-weight:500;white-space:nowrap}
+details[open] .arrow::after{content:"とじる"}
+details:not([open]) .arrow::after{content:"スクリプトを見る"}
+details[open]{border-color:var(--mint)}
+.body{padding:0 18px 14px;border-top:1px dashed var(--line)}
+.t{margin:10px 0}
+.t::before{content:"先生";font-family:"Zen Maru Gothic",sans-serif;font-size:12px;font-weight:700;background:var(--mint);color:#fff;border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:2px}
+.s{margin:6px 0 6px 24px;color:var(--pink)}
+.s::before{content:"子ども";font-family:"Zen Maru Gothic",sans-serif;font-size:12px;font-weight:700;background:var(--pink);color:#fff;border-radius:6px;padding:1px 7px;margin-right:8px;vertical-align:2px}
+.do{margin:8px 0;color:var(--sub)}
+.do::before{content:"操作";font-family:"Zen Maru Gothic",sans-serif;font-size:12px;font-weight:700;border:1.5px solid var(--sub);border-radius:6px;padding:0 6px;margin-right:8px;vertical-align:2px}
+.note{background:var(--cream);border-radius:10px;padding:8px 12px;margin:12px 0 0;font-size:15px}
+.note b{font-family:"Zen Maru Gothic",sans-serif}
+.board{border:2px solid var(--mint);border-radius:10px;padding:6px 12px;margin:10px 0;background:#fff}
+.board b{font-family:"Zen Maru Gothic",sans-serif;color:var(--mint)}
+.flow{margin:6px 0 0;padding:12px 16px 12px 2.4em;background:#fff;border:2px solid var(--line);border-radius:14px}
+.flow li{margin:4px 0}
+.memo{border:2px solid var(--line);border-radius:12px;padding:10px 16px;margin-top:10px;font-size:15px;background:#fff}
+.memo h3{font-size:16px;margin:0 0 4px}
+.memo ul{margin:0;padding-left:1.2em}
+@media (max-width:600px){.hyp{grid-template-columns:1fr}.arrow{display:none}}
+@media print{details{break-inside:avoid}.btns,nav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>力による現象　５時間の流れ</h1>
+<p class="lead">７年理科。福本さんとの打ち合わせ（１２/３）で決めた流れ。</p>
+
+<nav>
+  <a href="#h1">１時間目<span>力のはたらき・グラフ</span></a>
+  <a href="#h2">２時間目<span>ばね・フックの法則</span></a>
+  <a href="#h3">３時間目<span>ばね２本と演習</span></a>
+  <a href="#h4">４時間目<span>重力と質量・力の表し方</span></a>
+  <a href="#h5">５時間目<span>力のつり合い</span></a>
+</nav>
+
+<!-- ===== １時間目 ===== -->
+<section id="h1">
+<h2>１時間目　力のはたらき・いろいろな力・グラフの書き方</h2>
+<p class="aim">力のはたらきと６つの力を言葉でおさえ、次の時間の測定に向けてグラフの書き方を練習する。</p>
+<ol class="flow">
+<li>日常生活の中の力は、説明でさっと流す</li>
+<li>力の３つのはたらき（形を変える／運動の状態を変える／支える）をノートに写させる</li>
+<li>６つの力（垂直抗力・摩擦力・弾性力・重力・磁力・電気の力）を枝分かれのマップにして、一言ずつ書かせる。垂直抗力は「力の表し方」で説明なしに出てくるので、ここでおさえる</li>
+<li>矢印（モデル図）はまだ描かせない。言葉だけ</li>
+<li>力の単位ニュートンを説明する</li>
+<li>グラフの書き方の練習。こちらで作った表（ドーナツの個数と重さなど）で描かせる。目盛りの読み方、定規で線を引く、点が少しずれても線は間を通す</li>
+<li>「次は測定な」で終わる</li>
+</ol>
+</section>
+
+<!-- ===== ２時間目 ===== -->
+<section id="h2">
+<h2>２時間目　ばねの実験・フックの法則</h2>
+<ol class="flow">
+<li>すぐに測定に入る（ばねの下に印のパーツが付いたセットを使う）</li>
+<li>グラフを描かせ、みんなで確かめる</li>
+<li>「比例」の話をして、フックの法則まで終える</li>
+<li>時間が余ったらプリント</li>
+</ol>
+</section>
+
+<!-- ===== ３時間目 ===== -->
+<section id="h3">
+<h2>３時間目　ばね２本（直列・並列）と演習</h2>
+<ol class="flow">
+<li>ばね２本をつないだらどうなるか。理屈は深追いせず、実際につないで「こうなったやん」と見せる</li>
+<li>演習問題（ばねは浮力・仕事・９年でもまた出てくるので、１時間とる）</li>
+</ol>
+</section>
+
+<!-- ===== ４時間目 ===== -->
+<section id="h4">
+<h2>４時間目　重力と質量・力の表し方</h2>
+<ol class="flow">
+<li>地球と月の図で整理する（同じ３００ｇで、地球では３Ｎ・月では０．５Ｎ。重力は月が約６分の１）。矢印は描かなくてよい</li>
+<li>力の表し方は、ノートにまとめさせてから説明する。一直線にはたらく力は作用点をずらして描く、垂直抗力の描き方</li>
+<li>みかんの図を描かせる</li>
+<li>補充プリントは４問くらいまで。答えも渡す</li>
+</ol>
+</section>
+
+<!-- ===== ５時間目 ===== -->
+<section id="h5">
+<h2>５時間目　力のつり合い（２学期のしめくくり）</h2>
+<ol class="flow">
+<li>実験はしない。２人で手をつないで引っ張り合う（綱引き・組体操のように）。「どっちの力が強い？」→「同じやんな」</li>
+<li>グレープフルーツの図に、垂直抗力と重力を描かせる。ここで初めて「これがつり合っている」と言う（４時間目は「一直線のときはずらす」だけ）</li>
+<li>時間が余るので、これまでのミニプリントをまとめて解く</li>
+<li>最後に、プリント３－２４「力の釣り合い」の確認テスト（つり合っていない２つの場合について説明しなさい）を演習として使う。説明が書けた子から持ってくる→「冬休み楽しんでね」</li>
+</ol>
+</section>
+
+<div class="memo">
+<h3>準備</h3>
+<ul>
+<li>ばねの実験セット（ばねの下に印のパーツが付いたもの）・グラフ用紙</li>
+<li>グラフ練習用の表（ドーナツの個数と重さなど）</li>
+<li>ばね２本の演習問題（新井の昔のプリントを探す。なければワーク）</li>
+<li>補充プリント（力の表し方）・ミニプリント</li>
+<li>プリント３－２４「力の釣り合い」の確認テスト</li>
+</ul>
+<h3 style="margin-top:8px">まだ決まっていないこと</h3>
+<ul>
+<li>ばね２本の演習に使う問題</li>
+</ul>
+</div>
+</div>
+</body>
+</html>
